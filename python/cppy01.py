@@ -19,103 +19,85 @@ from numpy import *
 from scipy.linalg import *
 import sympy as smp
 from sympy import *
-
-
-
-import scipy.special 
 import scipy.special as sps
-
 import math
-
 import matplotlib.pyplot as plt
 
 
-pi = np.pi
-from pylab import figure, plot,show,legend,xlabel,ylabel,title,grid
-from pylab import ylim,xlim
-from numpy import linspace,sin,cos,exp
-
 #%%  cell 1
-print('cppy.py / cell 1')
 A = zeros(4,5)
-#A = matrix([ [0,1,4,5,6],[4,4,5,3,1],[1,3,1,8,4],[6,5,9,2,0] ])
-A[0,:] = matrix([0,1,4,5,6])
-A[1,:] = matrix([4,4,5,3,1])
-A[2,:] = matrix([1,3,1,8,4])
-A[3,:] = matrix([6,5,9,2,0])
+A[0,:] = array([0,1,4,5,6])
+A[1,:] = array([4,4,5,3,1])
+A[2,:] = array([1,3,1,8,4])
+A[3,:] = array([6,5,9,2,0])
 
-print('A = ',A)
-print('A[2,3] = ',A[2,3])
-print('A[3,2] = ',A[3,2])
+# Alternatively:
+A = array([ [0,1,4,5,6],[4,4,5,3,1],[1,3,1,8,4],[6,5,9,2,0] ])
 
 #%% cell 2
 print('\n ccpy01.py / cell 2')
-A = matrix([ [1,2,3],[4,4,5],[7,7,8] ])
-B = matrix([ [0,0],[2,2],[3,3] ])
-R = matrix([ [1,2,3,4,5] ])
-C = matrix([ [1],[2],[3],[4],[5] ])
-print('\n A(3x3) \n', A)
-print(' \n B(3x2) \n',B)
-print('\n Row vector \n',R)
-print('\n Column vector \n',C)
+A = array([ [1,2,3],[4,4,5],[7,7,8] ])
+B = array([ [0,0],[2,2],[3,3] ])
+R = array([ [1,2,3,4,5] ])
+C = array([ [1],[2],[3],[4],[5] ])
 
-M = np.zeros([5,4])
-N = np.ones([3,3])
-U = np.eye(3)
-print('\n Zero matrix \n', M)
-print('\n Ones matrix \n', N)
-print('\n Identity matrix \n',U)
+Z = np.zeros((3,2))
+Z = np.zeros([3,2])
+Z = np.ones([2,3])
+Z = np.eye(3)
 
 
 #%%    cell 3
-print('\n ccpy01.py / cell 3')
-A = matrix([ [1,2,3],[4,4,5],[7,7,8] ])
+A = array([ [1,2,3],[4,4,5],[7,7,8] ])
 AT = A.T 
 AI = inv(A) 
+print(round(AI,4))
 detA = np.linalg.det(A)
-print('\n A  \n', A)
-print('\n transpose A \n', AT)
-print('\n inverse A) \n', round(AI,3))
-print('\n check 1  A*AI = 1 \n', round(A*AI,2))
-print('\n check 2  A*AI = 1 \n', round(AI*A,2))
-print('\n determinant A = ', '%.5f' % detA)  
+
+Z = AI@A
+print(round(Z,2))
+
 
 #%%   cell 4
-print('\n ccpy01.py / cell 4')
-A = matrix([ [1,2,3],[4,4,5],[7,7,8] ])
-B = matrix([ [6,1,1],[4,-2,5],[2,8,7] ])
+A = array([ [1,2,3],[4,4,5],[7,7,8] ])
+B = array([ [6,1,1],[4,-2,5],[2,8,7] ])
 
 Aplus2 = A+2
 A2 = 2*A
 AplusB = A + B
 AsubB = A - B
-AB = A*B
-BA = B*A
+multiply(A,B)
+multiply(B,A)
+#AB = A*B
+#BA = B*A
 
-print('\n A  \n', A)
-print('\n B  \n', B)
-print('\n A+2  \n', Aplus2)
-print('\n 2*A  \n', A2)
-print('\n A+B  \n', AplusB)
-print('\n A-B  \n', AsubB)
-print('\n A*B  \n', AB)
-print('\n B*A  \n', BA)
-print('\n element by element matrix multiplication: \n',multiply(A,B))
 
+
+#%% cell 4A
+A = np.array([[1, 2], [3, 4]])
+
+B = np.array([[5, 6], [7, 8]])
+
+# Element-wise multiplication (*)
+# Multiplies matching positions: [[1*5, 2*6], [3*7, 4*8]]
+print(A * B)
+# Output:
+# [[ 5 12]
+#  [21 32]]
+
+# Matrix multiplication (@)
+# Rows of A dot columns of B: [[1*5 + 2*7, 1*6 + 2*8], [3*5 + 4*7, 3*6 + 4*8]]
+print(A @ B)
+# Output:
+# [[19 22]
+#  [43 50]]
 
 #%%  cell 5
-print('\n ccpy01.py / cell 5')
-R = matrix([1,2,3])             # row vector
-C = matrix([2,4,6]).T           # column vector
+R = array([1,2,3])              
+C = array([2,4,6])           r
+
 DOT = dot(R,C)
-print('\n row vector = ',R)
-print('\n column vector =  \n ',C)
-print('\n col vector * row vector = \n', C*R)
-print('\n row vector * col vector = \n', R*C)
-print('\n dot product = \n',DOT)  
-print()    
-print('\n element by element matrix multiplication for column vectors: \n',multiply(C,R.T)) 
-print('\n element by element matrix multiplication for row vectors: \n',multiply(C.T,R)) 
+
 
 
 
